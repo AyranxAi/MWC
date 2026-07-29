@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Miravista Wellness Clinic — Design Study</title>
+<meta name="description" content="A front-end design study recreating the layout system of a luxury wellness-clinic website. Fictional brand, placeholder content.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Marcellus&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <a class="wordmark" href="#top" aria-label="Miravista Wellness Clinic — home">
+    <span class="wordmark-top">MIRAVISTA</span>
+    <span class="wordmark-sub"><em>Wellness</em>&nbsp;CLINIC</span>
+  </a>
+  <nav class="main-nav" aria-label="Primary">
+    <a href="#approach">Our Approach</a>
+    <a href="#offerings">First Visit</a>
+    <a href="#offerings">Offerings</a>
+    <a href="#partners">About</a>
+    <a href="#journal">FAQ's</a>
+    <a href="#journal">Guide</a>
+    <a href="#" class="nav-login">Login</a>
+  </nav>
+  <a class="btn btn-solid header-cta" href="#">Book Now</a>
+  <button class="burger" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span>
+  </button>
+</header>
+
+<div class="mobile-menu" hidden>
+  <nav aria-label="Mobile">
+    <a href="#approach">Our Approach</a>
+    <a href="#offerings">First Visit</a>
+    <a href="#offerings">Offerings</a>
+    <a href="#partners">About</a>
+    <a href="#journal">FAQ's</a>
+    <a href="#journal">Guide</a>
+    <a href="#">Login</a>
+  </nav>
+</div>
+
+<main id="top">
+
+<!-- ============ S0 · HERO SLIDESHOW ============ -->
+<section class="hero" aria-label="Highlights">
+  <div class="hero-slide is-active" style="background-image:url('assets/ph-linen-l.svg')">
+    <h2 class="hero-title">Rest deeper. Move<br>freer. <em>Feel brighter.</em></h2>
+    <a class="btn btn-cream" href="#offerings">Your First Visit</a>
+  </div>
+  <div class="hero-slide" style="background-image:url('assets/ph-blush-l.svg')">
+    <h2 class="hero-title">Wellness rooted in<br>a place of <em>nature and science.</em></h2>
+    <a class="btn btn-cream" href="#approach">Our Approach</a>
+  </div>
+  <div class="hero-slide" style="background-image:url('assets/ph-stucco-l.svg')">
+    <h2 class="hero-title">Functional medicine built<br>around <em>the whole person.</em></h2>
+    <a class="btn btn-cream" href="#offerings">Learn More</a>
+  </div>
+  <div class="hero-slide" style="background-image:url('assets/ph-amber-l.svg')">
+    <h2 class="hero-title">Acupuncture &amp; East Asian<br>medicine, <em>time-tested healing.</em></h2>
+    <a class="btn btn-cream" href="#offerings">Learn More</a>
+  </div>
+  <button class="hero-arrow hero-prev" aria-label="Previous slide">&#10229;</button>
+  <button class="hero-arrow hero-next" aria-label="Next slide">&#10230;</button>
+  <p class="hero-counter" aria-live="polite"><span class="hero-idx">1</span> of 4</p>
+</section>
+
+<!-- ============ S1 · WELCOME ============ -->
+<section class="welcome reveal" id="approach">
+  <div class="welcome-photos">
+    <figure class="wp wp-left"><img src="assets/ph-amber-p.svg" alt="Placeholder — treatment detail"></figure>
+    <figure class="wp wp-center"><img src="assets/ph-stucco-p.svg" alt="Placeholder — still life in sunlight"></figure>
+    <figure class="wp wp-right"><img src="assets/ph-ivory-p.svg" alt="Placeholder — cupping glassware"></figure>
+  </div>
+  <h2 class="welcome-title">Welcome to Miravista<br>Wellness Clinic — here, <em>nature<br>meets science for whole-person,<br>restorative healing.</em></h2>
+  <p class="welcome-body">Blending functional medicine, East Asian Medicine and Acupuncture, our integrative view of wellness considers the whole of you&hellip; because feeling good should be your <em>every&nbsp;day.</em></p>
+  <a class="arrow-link" href="#offerings">Our Approach<span class="long-arrow" aria-hidden="true"></span></a>
+</section>
+
+<!-- ============ S2 · OFFERINGS ============ -->
+<section class="offerings reveal" id="offerings">
+  <p class="offerings-intro">Step into <em>your quiet place</em> — it&rsquo;s time to heal, to reclaim<br>your wellbeing, and to meet the best version of yourself.</p>
+  <hr class="rule">
+  <div class="offerings-grid">
+    <article class="offer">
+      <figure><img src="assets/ph-sage-p.svg" alt="Placeholder — fruit bowl in daylight"></figure>
+      <h3 class="offer-title">Functional<br><em>Medicine</em></h3>
+      <p>Advanced diagnostic testing and whole-body solutions — an individualized, evidence-led path that gently brings you back into balance.</p>
+      <a class="arrow-link" href="#">Find Balance<span class="long-arrow" aria-hidden="true"></span></a>
+    </article>
+    <div class="offer-divider" aria-hidden="true"></div>
+    <article class="offer">
+      <figure><img src="assets/ph-blush-p.svg" alt="Placeholder — acupuncture detail"></figure>
+      <h3 class="offer-title">East Asian Medicine<br>and <em>Acupuncture</em></h3>
+      <p>Ancient, proven practice that traces symptoms to their source and restores the body in a gentle, all-encompassing way.</p>
+      <a class="arrow-link" href="#">Get to the Root<span class="long-arrow" aria-hidden="true"></span></a>
+    </article>
+  </div>
+</section>
+
+<!-- ============ S3 · KIND WORDS ============ -->
+<section class="kind-words reveal">
+  <h2 class="kw-title"><em>Kind Words</em></h2>
+  <div class="kw-viewport">
+    <blockquote class="kw-quote is-active">Amara meets you with genuine warmth and curiosity. She wanted to understand every corner of my routine before we began, and I could feel that care woven through the whole treatment she designed for me.</blockquote>
+    <blockquote class="kw-quote">If you are searching for an acupuncturist or a guide for your general wellbeing, look no further — Amara is a consummate professional with a healer's instinct.</blockquote>
+    <blockquote class="kw-quote">I came in a year ago with stubborn sciatic pain, tired of being handed one prescription after another. A handful of sessions later my back feels steadier every single day, and I'm so glad I chose the gentler route.</blockquote>
+    <blockquote class="kw-quote">My migraines and congestion had ruled my summer. One session later I walked out, and within the hour my head was completely clear — I still can't quite believe it.</blockquote>
+    <blockquote class="kw-quote">These visits have lifted so many corners of my life. Honestly, the weekly acupuncture nap alone is worth it.</blockquote>
+    <blockquote class="kw-quote">I was nervous about needles, but I was met with such patience and steady reassurance that the whole visit felt easy from the very first minute.</blockquote>
+    <blockquote class="kw-quote">Dr. Laurent is a rare blend of rigor, kindness and calm — a true light in holistic medicine.</blockquote>
+    <blockquote class="kw-quote">Dr. Laurent's approach honors the link between mind and body, and she works patiently to bring both back into step.</blockquote>
+    <blockquote class="kw-quote">Every appointment begins with real listening. The guidance I leave with always fits my life, not a template.</blockquote>
+    <blockquote class="kw-quote">In a healthcare world that so often feels hurried, this clinic is a deep breath. I recommend it with my whole heart.</blockquote>
+  </div>
+  <div class="kw-nav">
+    <button class="kw-arrow kw-prev" aria-label="Previous quote"><span class="long-arrow flip" aria-hidden="true"></span></button>
+    <button class="kw-arrow kw-next" aria-label="Next quote"><span class="long-arrow" aria-hidden="true"></span></button>
+  </div>
+</section>
+
+<!-- ============ S4 · PROGRAM ============ -->
+<section class="program reveal">
+  <figure class="program-photo">
+    <img src="assets/ph-blush-l.svg" alt="Placeholder — gua sha treatment">
+    <figcaption>Looking to renew your<br>mind, body and spirit?</figcaption>
+  </figure>
+  <div class="program-panel">
+    <h2 class="program-title">The Miravista<br><em>Wellness Program</em></h2>
+    <figure class="program-inset"><img src="assets/ph-linen-s.svg" alt="Placeholder — sheer fabric in sea light"></figure>
+    <p>This comprehensive program is a whole-body journey to lift every layer of your wellbeing. It opens with an in-depth intake across every dimension of your health, searching out the root causes of any dysfunction. Through a functional-medicine lens we explore everything about you — digestion and immune function, emotional wellbeing and hormonal balance. Over several months our practitioners uncover what sits beneath your symptoms, help set it right, and chart a course for your continued wellness.</p>
+    <a class="btn btn-outline" href="#">Renew Your Mind,<br>Body and Spirit</a>
+  </div>
+</section>
+
+<!-- ============ S5 · PARTNERS ============ -->
+<section class="partners reveal" id="partners">
+  <p class="eyebrow">Partners on Your Path</p>
+  <h2 class="partners-title">Our board-certified practitioners are<br>devoted to uncovering the healthiest<br>version of you, shaping a holistic wellness<br>plan, and carrying you to a place where<br>you feel better&hellip;<br><em>always.</em></h2>
+</section>
+
+<!-- ============ S6 · JOURNAL ============ -->
+<section class="journal reveal" id="journal">
+  <div class="journal-panel">
+    <p class="eyebrow light">The Journal</p>
+    <h2 class="journal-title">Explore a<br><em>holistic approach to wellness</em><br>with our journal of<br>evidence-based research,<br>lifestyle notes, and<br>thoughtful reading for<br><em>every step of your journey.</em></h2>
+    <a class="btn btn-outline" href="#">Read the Journal</a>
+  </div>
+  <figure class="journal-photo">
+    <img src="assets/ph-ivory-l.svg" alt="Placeholder — leaf macro">
+    <img class="journal-inset" src="assets/ph-linen-p.svg" alt="Placeholder — portrait by a window">
+  </figure>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <nav class="footer-explore" aria-label="Footer">
+      <p class="footer-heading"><em>Explore</em></p>
+      <a href="#approach">Our Approach</a>
+      <a href="#offerings">First Visit</a>
+      <a href="#journal">Journal</a>
+      <a href="#">Book Now</a>
+    </nav>
+    <div class="footer-center">
+      <p class="monogram" aria-hidden="true">MVC</p>
+      <p class="footer-tag">Start your path to optimal,<br><em>whole-body wellness</em> alongside us.</p>
+      <form class="footer-signup" autocomplete="off">
+        <label class="visually-hidden" for="f-email">Email Address</label>
+        <input id="f-email" type="email" placeholder="Email Address">
+        <button type="submit" aria-label="Sign up"><span class="long-arrow" aria-hidden="true"></span></button>
+      </form>
+    </div>
+    <div class="footer-right" aria-hidden="true"></div>
+  </div>
+  <div class="ig-strip" aria-label="Gallery">
+    <span style="background-image:url('assets/ph-fabric-s.svg')"></span>
+    <span style="background-image:url('assets/ph-stucco-s.svg')"></span>
+    <span style="background-image:url('assets/ph-linen-s.svg')"></span>
+    <span style="background-image:url('assets/ph-blush-s.svg')"></span>
+    <span style="background-image:url('assets/ph-ivory-s.svg')"></span>
+    <span style="background-image:url('assets/ph-amber-s.svg')"></span>
+  </div>
+  <p class="footer-legal">&copy; 2026 Miravista Wellness Clinic &mdash; a fictional brand. Front-end design study; not affiliated with any real clinic.</p>
+</footer>
+
+<!-- ============ NEWSLETTER MODAL ============ -->
+<div class="modal-backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="nl-title">
+    <button class="modal-close" aria-label="Close">&times;</button>
+    <h2 id="nl-title" class="modal-title"><em>Miravista Wellness<br>Weekly</em></h2>
+    <p class="modal-body">Notes on living lighter and feeling well, plus the latest on our gatherings and offerings.</p>
+    <form class="modal-form" autocomplete="off">
+      <label class="visually-hidden" for="m-first">First name</label>
+      <input id="m-first" type="text" placeholder="First name">
+      <label class="visually-hidden" for="m-email">Email address</label>
+      <input id="m-email" type="email" placeholder="Email address">
+      <button type="submit" class="btn btn-solid">Sign Up</button>
+    </form>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

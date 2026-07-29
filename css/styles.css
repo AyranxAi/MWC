@@ -1,0 +1,611 @@
+/* ============================================================
+   Miravista Wellness Clinic — design study
+   Reference measurements taken at 1280px viewport:
+   cream #FBF9F2 · ink #2E2B27 · rose #AD917F · sand #D5C4AF
+   hero serif 88px/1.0 · section heads 44.7px/0.92 ls -0.05em
+   nav 14px caps · buttons 12.5px caps · pill radius 300px
+   ============================================================ */
+
+:root {
+  --cream: #FBF9F2;
+  --white: #FFFFFF;
+  --ink: #2E2B27;
+  --rose: #AD917F;
+  --sand: #D5C4AF;
+  --serif: 'Cormorant', 'Times New Roman', serif;
+  --caps: 'Marcellus', serif;
+  --sans: 'Jost', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--serif);
+  background: var(--cream);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { background: none; border: 0; cursor: pointer; color: inherit; font: inherit; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ---------- shared type ---------- */
+.eyebrow {
+  font-family: var(--caps);
+  font-size: 12px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.eyebrow.light { color: rgba(251,249,242,.75); }
+
+/* pill buttons — measured: h 40–42, radius 300, 12.5px caps */
+.btn {
+  display: inline-block;
+  font-family: var(--sans);
+  font-weight: 300;
+  font-size: 12.5px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  text-align: center;
+  border-radius: 300px;
+  padding: 13px 26px;
+  line-height: 1.25;
+  transition: opacity .3s ease, background .3s ease, color .3s ease;
+}
+.btn:hover { opacity: .85; }
+.btn-solid { background: var(--rose); color: var(--white); }
+.btn-cream { background: var(--cream); color: var(--ink); }
+.btn-outline {
+  background: transparent;
+  color: var(--cream);
+  border: 1px solid rgba(251,249,242,.8);
+  padding: 12px 30px;
+}
+.btn-outline:hover { background: rgba(251,249,242,.12); opacity: 1; }
+
+/* small-caps link with long trailing arrow */
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--caps);
+  font-size: 12.5px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.long-arrow {
+  display: inline-block;
+  position: relative;
+  width: 44px;
+  height: 1px;
+  background: currentColor;
+  transition: width .3s ease;
+}
+.long-arrow::after {
+  content: "";
+  position: absolute;
+  right: -1px; top: -3.5px;
+  width: 8px; height: 8px;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  transform: rotate(45deg) scaleY(.85);
+}
+.long-arrow.flip { transform: rotate(180deg); }
+.arrow-link:hover .long-arrow { width: 58px; }
+
+/* scroll reveal */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform .9s ease; }
+.reveal.is-in { opacity: 1; transform: none; }
+
+/* ============================================================
+   HEADER — white band, inner 55px, logo 183×55
+   ============================================================ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  background: var(--white);
+  padding: 18px 32px;
+}
+.wordmark { line-height: 1; margin-right: auto; color: var(--rose); }
+.wordmark-top {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 27px;
+  letter-spacing: .12em;
+}
+.wordmark-sub {
+  display: block;
+  font-family: var(--caps);
+  font-size: 12px;
+  letter-spacing: .22em;
+  margin-top: 3px;
+  text-align: center;
+}
+.wordmark-sub em { font-family: var(--serif); font-size: 15px; letter-spacing: .02em; }
+
+.main-nav { display: flex; align-items: center; gap: 26px; }
+.main-nav a {
+  font-family: var(--caps);
+  font-size: 13px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  transition: color .25s ease;
+}
+.main-nav a:hover { color: var(--rose); }
+.header-cta { padding: 12px 22px; }
+
+.burger { display: none; flex-direction: column; gap: 7px; padding: 6px; }
+.burger span { width: 34px; height: 1.5px; background: var(--ink); display: block; }
+
+.mobile-menu {
+  position: fixed; inset: 0; z-index: 49;
+  background: var(--cream);
+  display: flex; align-items: center; justify-content: center;
+}
+.mobile-menu nav { display: grid; gap: 26px; text-align: center; }
+.mobile-menu a {
+  font-family: var(--serif);
+  font-size: 30px;
+  color: var(--ink);
+}
+
+/* ============================================================
+   S0 · HERO — full-viewport crossfade slideshow
+   headline 88px/1.0 cream, pill CTA below
+   ============================================================ */
+.hero {
+  position: relative;
+  height: calc(100vh - 91px);
+  min-height: 560px;
+  overflow: hidden;
+}
+.hero-slide {
+  position: absolute; inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 42px;
+  text-align: center;
+  padding: 0 24px;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  pointer-events: none;
+}
+.hero-slide::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: rgba(46,43,39,.16);
+}
+.hero-slide > * { position: relative; }
+.hero-slide.is-active { opacity: 1; pointer-events: auto; }
+.hero-title {
+  font-weight: 300;
+  font-size: clamp(44px, 6.9vw, 88px);
+  line-height: 1.02;
+  color: var(--cream);
+  max-width: 1040px;
+}
+.hero-title em { font-weight: 300; }
+.hero-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  font-size: 30px;
+  color: rgba(251,249,242,.65);
+  padding: 18px;
+  transition: color .3s ease;
+}
+.hero-arrow:hover { color: var(--cream); }
+.hero-prev { left: 22px; }
+.hero-next { right: 22px; }
+.hero-counter {
+  position: absolute;
+  bottom: 26px; right: 40px;
+  font-family: var(--caps);
+  font-size: 11px;
+  letter-spacing: .18em;
+  color: rgba(251,249,242,.8);
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   S1 · WELCOME — white, h≈1193
+   photo trio 304×400 · 416×536 (proud) · 296×400, then headline
+   ============================================================ */
+.welcome {
+  background: var(--white);
+  text-align: center;
+  padding: 96px 48px 110px;
+}
+.welcome-photos {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 64px;
+  max-width: 1104px;
+  margin: 0 auto 92px;
+}
+.wp { flex: 0 1 auto; }
+.wp img { width: 100%; height: 100%; object-fit: cover; }
+.wp-left   { width: 304px; height: 400px; margin-top: 46px; }
+.wp-center { width: 416px; height: 536px; }
+.wp-right  { width: 296px; height: 400px; margin-top: 46px; }
+
+.welcome-title {
+  font-weight: 300;
+  font-size: clamp(30px, 3.5vw, 44.7px);
+  line-height: .96;
+  letter-spacing: -.045em;
+  color: var(--rose);
+  margin-bottom: 46px;
+}
+.welcome-body {
+  max-width: 470px;
+  margin: 0 auto 52px;
+  font-size: 16.5px;
+  line-height: 1.65;
+}
+.welcome .arrow-link { color: var(--ink); }
+
+/* ============================================================
+   S2 · OFFERINGS — white, h≈1242
+   intro line, hairline rule, 2 columns w/ vertical divider
+   ============================================================ */
+.offerings { background: var(--white); padding: 40px 0 110px; }
+.offerings-intro {
+  text-align: center;
+  font-size: clamp(19px, 2vw, 24px);
+  line-height: 1.35;
+  letter-spacing: -.01em;
+  padding: 0 24px;
+  margin-bottom: 44px;
+}
+.rule { border: 0; border-top: 1px solid rgba(46,43,39,.25); margin: 0 0 0; }
+.offerings-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 1192px;
+  margin: 70px auto 0;
+  padding: 0 44px;
+  gap: 0 96px;
+}
+.offer { text-align: center; }
+.offer figure { height: 660px; margin-bottom: 56px; }
+.offer figure img { width: 100%; height: 100%; object-fit: cover; }
+.offer-divider {
+  position: absolute;
+  left: 50%; top: 0; bottom: 120px;
+  width: 1px;
+  background: rgba(46,43,39,.22);
+}
+.offer-title {
+  font-weight: 300;
+  font-size: clamp(30px, 3.5vw, 44.7px);
+  line-height: .96;
+  letter-spacing: -.045em;
+  color: var(--rose);
+  margin-bottom: 30px;
+}
+.offer p {
+  max-width: 390px;
+  margin: 0 auto 40px;
+  font-size: 15.5px;
+  line-height: 1.7;
+}
+.offer .arrow-link { color: var(--ink); }
+
+/* ============================================================
+   S3 · KIND WORDS — cream, h≈530, fade carousel + long arrows
+   ============================================================ */
+.kind-words {
+  background: var(--cream);
+  text-align: center;
+  padding: 100px 24px 90px;
+}
+.kw-title {
+  font-weight: 300;
+  font-size: clamp(30px, 3.4vw, 44px);
+  letter-spacing: -.03em;
+  color: var(--rose);
+  margin-bottom: 56px;
+}
+.kw-viewport {
+  position: relative;
+  max-width: 900px;
+  min-height: 128px;
+  margin: 0 auto 64px;
+}
+.kw-quote {
+  position: absolute; inset: 0;
+  font-size: 16.5px;
+  line-height: 1.75;
+  opacity: 0;
+  transition: opacity .7s ease;
+}
+.kw-quote.is-active { opacity: 1; }
+.kw-nav { display: flex; justify-content: center; gap: 50px; }
+.kw-arrow { color: var(--ink); padding: 8px; }
+.kw-arrow:hover { color: var(--rose); }
+
+/* ============================================================
+   S4 · PROGRAM — rose #AD917F, h≈1122, 50/50 split
+   ============================================================ */
+.program {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--rose);
+  min-height: 1122px;
+}
+.program-photo { position: relative; overflow: hidden; }
+.program-photo img { width: 100%; height: 100%; object-fit: cover; }
+.program-photo figcaption {
+  position: absolute;
+  left: 40px; bottom: 210px;
+  font-family: var(--caps);
+  font-size: 11.5px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: rgba(251,249,242,.9);
+}
+.program-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--cream);
+  padding: 90px 64px;
+}
+.program-title {
+  font-weight: 300;
+  font-size: clamp(30px, 3.5vw, 44.7px);
+  line-height: .98;
+  letter-spacing: -.04em;
+  margin-bottom: 66px;
+}
+.program-inset { width: 238px; height: 238px; margin-bottom: 66px; }
+.program-inset img { width: 100%; height: 100%; object-fit: cover; }
+.program-panel p {
+  max-width: 420px;
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 56px;
+}
+/* ============================================================
+   S5 · PARTNERS — white, h≈490, eyebrow + rose statement
+   ============================================================ */
+.partners {
+  background: var(--white);
+  text-align: center;
+  padding: 110px 24px 120px;
+}
+.partners .eyebrow { color: var(--ink); margin-bottom: 54px; }
+.partners-title {
+  font-weight: 300;
+  font-size: clamp(28px, 3.3vw, 42px);
+  line-height: 1.14;
+  letter-spacing: -.03em;
+  color: var(--rose);
+}
+
+/* ============================================================
+   S6 · JOURNAL — sand #D5C4AF, h≈703, 31/69 split w/ inset
+   ============================================================ */
+.journal {
+  display: grid;
+  grid-template-columns: 402fr 878fr;
+  background: var(--sand);
+  min-height: 703px;
+}
+.journal-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 70px 40px;
+  color: var(--cream);
+}
+.journal-panel .eyebrow { margin-bottom: 40px; }
+.journal-title {
+  font-weight: 300;
+  font-size: clamp(24px, 2.6vw, 33px);
+  line-height: 1.18;
+  letter-spacing: -.02em;
+  margin-bottom: 48px;
+}
+.journal-photo { position: relative; overflow: hidden; }
+.journal-photo > img { width: 100%; height: 100%; object-fit: cover; }
+.journal-inset {
+  position: absolute;
+  left: 27%; top: 50%;
+  transform: translateY(-38%);
+  width: 250px; height: 330px;
+  object-fit: cover;
+}
+
+/* ============================================================
+   FOOTER — cream · explore / monogram + signup · IG strip
+   ============================================================ */
+.site-footer { background: var(--cream); padding-top: 88px; }
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 1fr;
+  align-items: start;
+  max-width: 1192px;
+  margin: 0 auto 80px;
+  padding: 0 44px;
+}
+.footer-explore { display: grid; gap: 21px; justify-items: center; }
+.footer-heading {
+  font-size: 21px;
+  color: var(--rose);
+  margin-bottom: 6px;
+}
+.footer-explore a {
+  font-family: var(--caps);
+  font-size: 12px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.footer-explore a:hover { color: var(--rose); }
+.footer-center { text-align: center; }
+.monogram {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: 96px;
+  line-height: .9;
+  letter-spacing: -.06em;
+  color: var(--rose);
+  margin-bottom: 34px;
+}
+.footer-tag { font-size: 15.5px; line-height: 1.5; margin-bottom: 36px; }
+.footer-signup {
+  display: flex;
+  align-items: center;
+  max-width: 310px;
+  margin: 0 auto;
+  border-bottom: 1px solid rgba(46,43,39,.5);
+}
+.footer-signup input {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  outline: none;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 14.5px;
+  color: var(--ink);
+  padding: 10px 4px;
+}
+.footer-signup button { color: var(--ink); padding: 8px; }
+.footer-signup button:hover { color: var(--rose); }
+
+.ig-strip { display: grid; grid-template-columns: repeat(6, 1fr); }
+.ig-strip span {
+  aspect-ratio: 1;
+  background-size: cover;
+  background-position: center;
+  transition: opacity .3s ease;
+}
+.ig-strip span:hover { opacity: .85; }
+.footer-legal {
+  text-align: center;
+  font-family: var(--caps);
+  font-size: 10.5px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  padding: 26px 16px;
+}
+
+/* ============================================================
+   NEWSLETTER MODAL — cream card, serif italic title
+   ============================================================ */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 90;
+  background: rgba(46,43,39,.35);
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+}
+.modal {
+  position: relative;
+  background: var(--cream);
+  width: min(620px, 100%);
+  padding: 72px 56px 64px;
+  text-align: center;
+}
+.modal-close {
+  position: absolute;
+  top: 16px; right: 22px;
+  font-size: 26px;
+  font-weight: 300;
+  color: var(--ink);
+}
+.modal-title {
+  font-weight: 300;
+  font-size: clamp(34px, 5vw, 52px);
+  line-height: 1.05;
+  letter-spacing: -.02em;
+  color: var(--rose);
+  margin-bottom: 30px;
+}
+.modal-body {
+  max-width: 400px;
+  margin: 0 auto 40px;
+  font-size: 15.5px;
+  line-height: 1.65;
+}
+.modal-form { display: grid; gap: 8px; max-width: 400px; margin: 0 auto; }
+.modal-form input {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(46,43,39,.5);
+  outline: none;
+  font-family: var(--sans);
+  font-weight: 300;
+  font-size: 13.5px;
+  color: var(--ink);
+  padding: 14px 4px;
+}
+.modal-form .btn { justify-self: center; margin-top: 28px; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 980px) {
+  .main-nav { display: none; }
+  .burger { display: flex; }
+  .site-header { padding: 22px 24px; }
+
+  .welcome-photos { gap: 28px; margin-bottom: 64px; }
+  .wp-left, .wp-right { width: 26vw; height: 34vw; margin-top: 5vw; }
+  .wp-center { width: 34vw; height: 44vw; }
+
+  .offerings-grid { grid-template-columns: 1fr; gap: 80px; }
+  .offer-divider { display: none; }
+  .offer figure { height: 118vw; max-height: 560px; }
+
+  .program { grid-template-columns: 1fr; min-height: 0; }
+  .program-photo { height: 106vw; }
+  .program-photo figcaption { bottom: 32px; }
+  .program-panel { padding: 72px 32px; }
+
+  .journal { grid-template-columns: 1fr; min-height: 0; }
+  .journal-photo { height: 120vw; }
+  .journal-inset { width: 46vw; height: 61vw; left: 50%; transform: translate(-50%, -50%); }
+
+  .footer-grid { grid-template-columns: 1fr; gap: 64px; justify-items: center; }
+  .footer-right { display: none; }
+  .ig-strip { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 560px) {
+  .hero { height: calc(100svh - 84px); }
+  .hero-title { font-size: clamp(40px, 11.5vw, 54px); }
+  .hero-arrow { display: none; }
+  .welcome { padding: 64px 20px 80px; }
+  .welcome-photos { flex-wrap: wrap; }
+  .wp-left, .wp-right { width: 38vw; height: 50vw; margin-top: 0; }
+  .wp-center { width: 62vw; height: 80vw; }
+  .kind-words { padding: 72px 20px 64px; }
+  .kw-viewport { min-height: 220px; }
+  .modal { padding: 56px 28px 48px; }
+}
